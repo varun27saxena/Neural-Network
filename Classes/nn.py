@@ -68,38 +68,39 @@ class SGD:
         layer.weights -= self.learning_rate * layer.dweights
         layer.biases -= self.learning_rate * layer.dbiases
 
-X,y = create_data(100,3)
+if __name__ == "__main__":
+    X,y = create_data(100,3)
 
-layer1 = Dense(2,64)
-activation1 = ReLU()
-layer2 = Dense(64,3)
-activation2 = Softmax()
+    layer1 = Dense(2,64)
+    activation1 = ReLU()
+    layer2 = Dense(64,3)
+    activation2 = Softmax()
 
-loss_function = LossCategoricalCrossEntropy()
-loss_grad = SoftmaxCrossEntropy()
-optimizer = SGD(learning_rate=1.0)
+    loss_function = LossCategoricalCrossEntropy()
+    loss_grad = SoftmaxCrossEntropy()
+    optimizer = SGD(learning_rate=1.0)
 
-for epoch in range(10001):
-    # 1. forward
-    layer1.forward(X)
-    activation1.forward(layer1.output)
-    layer2.forward(activation1.output)
-    activation2.forward(layer2.output)
+    for epoch in range(10001):
+        # 1. forward
+        layer1.forward(X)
+        activation1.forward(layer1.output)
+        layer2.forward(activation1.output)
+        activation2.forward(layer2.output)
 
-    # 2. loss and accuracy
-    loss = loss_function.calculate(activation2.output,y)
-    predictions = np.argmax(activation2.output,axis=1)
-    accuracy = np.mean(predictions == y)
+        # 2. loss and accuracy
+        loss = loss_function.calculate(activation2.output,y)
+        predictions = np.argmax(activation2.output,axis=1)
+        accuracy = np.mean(predictions == y)
 
-    if epoch % 1000 == 0:
-        print(f"epoch {epoch}, loss {loss:.3f}, accuracy {accuracy:.3f}")
+        if epoch % 1000 == 0:
+            print(f"epoch {epoch}, loss {loss:.3f}, accuracy {accuracy:.3f}")
 
-    # 3. backward
-    loss_grad.backward(activation2.output,y)
-    layer2.backward(loss_grad.dinputs)
-    activation1.backward(layer2.dinputs)
-    layer1.backward(activation1.dinputs)
+        # 3. backward
+        loss_grad.backward(activation2.output,y)
+        layer2.backward(loss_grad.dinputs)
+        activation1.backward(layer2.dinputs)
+        layer1.backward(activation1.dinputs)
 
-    # 4. update
-    optimizer.update(layer1)
-    optimizer.update(layer2)
+        # 4. update
+        optimizer.update(layer1)
+        optimizer.update(layer2)
