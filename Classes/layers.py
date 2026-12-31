@@ -1,9 +1,11 @@
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
+from Datasets.spiral_data import create_data
 np.random.seed(0)
 
-X = [[1,2,3,2.5],
-    [2.0,5.0,-1.0,2.0],
-    [-1.5,2.7,3.3,-0.8]]
+X,y = create_data(100,3)
+
 
 class Dense:
     def __init__(self,n_inputs,n_neurons):
@@ -14,10 +16,11 @@ class Dense:
     def backward(self):
         pass
 
-layer1 = Dense(4,5)   
-layer2 = Dense(5,2)   
+class ReLU:
+    def forward(self,inputs):
+        self.output = np.maximum(0,inputs)
 
-layer1.forward(X)
-# print(layer1.output)
-layer2.forward(layer1.output)
-print(layer2.output)
+layer1 = Dense(2,5) 
+activation1 = ReLU(layer1)
+layer1.forward(X)  
+activation1.forward(layer1.output)
