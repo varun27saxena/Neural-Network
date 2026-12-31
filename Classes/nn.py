@@ -77,7 +77,7 @@ activation2 = Softmax()
 
 loss_function = LossCategoricalCrossEntropy()
 loss_grad = SoftmaxCrossEntropy()
-optimizer = SGD(learning_rate=0.01)
+optimizer = SGD(learning_rate=1.0)
 
 for epoch in range(10001):
     # 1. forward
